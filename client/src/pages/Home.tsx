@@ -1,25 +1,140 @@
-import { Button } from "@/components/ui/button";
-import { Loader2 } from "lucide-react";
-import { Streamdown } from 'streamdown';
+import { useMemo, useState } from "react";
+import {
+  ArrowRight,
+  Check,
+  Download,
+  Github,
+  Keyboard,
+  Lock,
+  Menu,
+  Play,
+  ShieldCheck,
+  Sparkles,
+  X,
+  Zap,
+} from "lucide-react";
 
-/**
- * All content in this page are only for example, replace with your own feature implementation
- * When building pages, remember your instructions in Frontend Workflow, Frontend Best Practices, Design Guide and Common Pitfalls
- */
+const rows = [
+  ["Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"],
+  ["A", "S", "D", "F", "G", "H", "J", "K", "L"],
+  ["Z", "X", "C", "V", "B", "N", "M"],
+];
+
+const features = [
+  {
+    icon: Zap,
+    number: "01",
+    title: "Fast by design",
+    body: "A focused keyboard surface with no clutter between you and the next word.",
+  },
+  {
+    icon: Lock,
+    number: "02",
+    title: "Private at heart",
+    body: "The original Android project stays lightweight and transparent — just the essentials.",
+  },
+  {
+    icon: Keyboard,
+    number: "03",
+    title: "Familiar layout",
+    body: "A clean QWERTY flow that feels natural from the very first tap.",
+  },
+];
+
 export default function Home() {
-  // If theme is switchable in App.tsx, we can implement theme toggling like this:
-  // const { theme, toggleTheme } = useTheme();
+  const [typed, setTyped] = useState("");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [activeKey, setActiveKey] = useState<string | null>(null);
+
+  const wordCount = useMemo(() => typed.trim() ? typed.trim().split(/\s+/).length : 0, [typed]);
+
+  const pressKey = (key: string) => {
+    setActiveKey(key);
+    window.setTimeout(() => setActiveKey(null), 140);
+    setTyped((current) => `${current}${key.toLowerCase()}`);
+  };
+
+  const pressSpace = () => {
+    setActiveKey("SPACE");
+    window.setTimeout(() => setActiveKey(null), 140);
+    setTyped((current) => `${current}${current && !current.endsWith(" ") ? " " : ""}`);
+  };
+
+  const handleBackspace = () => setTyped((current) => current.slice(0, -1));
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <main>
-        {/* Example: lucide-react for icons */}
-        <Loader2 className="animate-spin" />
-        Example Page
-        {/* Example: Streamdown for markdown rendering */}
-        <Streamdown>Any **markdown** content</Streamdown>
-        <Button variant="default">Example Button</Button>
+    <div className="site-shell">
+      <header className="nav-wrap">
+        <nav className="nav container">
+          <a className="brand" href="#top" aria-label="RKRAJA Keyboard home">
+            <span className="brand-mark"><Keyboard size={18} strokeWidth={2.5} /></span>
+            <span>RKRAJA<span className="brand-muted">/</span>KEYBOARD</span>
+          </a>
+          <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
+            <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
+            <a href="#demo" onClick={() => setMenuOpen(false)}>Try it</a>
+            <a href="#install" onClick={() => setMenuOpen(false)}>Install</a>
+            <a className="nav-github" href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
+          </div>
+          <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+            {menuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </nav>
+      </header>
+
+      <main id="top">
+        <section className="hero container">
+          <div className="hero-copy">
+            <div className="eyebrow"><span className="eyebrow-dot" /> OPEN SOURCE AND ANDROID READY</div>
+            <h1>Type like you<br /><em>mean it.</em></h1>
+            <p className="hero-lede">RKRAJA Keyboard is a focused, fast, and familiar keyboard experience for Android. No noise. Just the keys you need.</p>
+            <div className="hero-actions">
+              <a className="button button-primary" href="#install">Get the keyboard <ArrowRight size={16} /></a>
+              <a className="button button-ghost" href="#demo"><Play size={15} fill="currentColor" /> Try the demo</a>
+            </div>
+            <div className="trust-row"><ShieldCheck size={15} /> Lightweight Android app <span /> <Check size={15} /> Built for everyday typing</div>
+          </div>
+          <div className="hero-art" aria-label="Keyboard preview">
+            <div className="sun-orb" />
+            <div className="hero-card">
+              <div className="hero-card-top"><span className="live-dot" /> LIVE PREVIEW <span className="hero-card-label">RK-01</span></div>
+              <div className="hero-phone-screen">
+                <span className="screen-label">YOUR NEXT THOUGHT</span>
+                <strong>starts here<span className="cursor">|</span></strong>
+              </div>
+              <div className="mini-keyboard">
+                {rows.slice(0, 3).map((row, rowIndex) => <div className="mini-row" key={rowIndex}>{row.map((key) => <span key={key}>{key}</span>)}</div>)}
+                <div className="mini-row mini-space"><span>SPACE</span><span>↵</span></div>
+              </div>
+            </div>
+            <div className="art-note note-top"><Sparkles size={14} /> Simple by default</div>
+            <div className="art-note note-bottom">MADE FOR THE MOMENT <span>↗</span></div>
+          </div>
+        </section>
+
+        <section className="marquee"><div className="marquee-inner"><span>LESS DISTRACTION</span><b>✳</b><span>MORE EXPRESSION</span><b>✳</b><span>LESS DISTRACTION</span><b>✳</b><span>MORE EXPRESSION</span></div></section>
+
+        <section className="intro container" id="features">
+          <div className="section-kicker">WHY RKRAJA</div>
+          <div className="intro-heading"><h2>The keyboard should<br /><em>disappear.</em></h2><p>Good tools get out of the way. We kept RKRAJA Keyboard intentionally simple so your ideas can stay in focus.</p></div>
+          <div className="feature-grid">{features.map(({ icon: Icon, number, title, body }) => <article className="feature-card" key={number}><div className="feature-icon"><Icon size={19} /></div><div className="feature-number">{number}</div><h3>{title}</h3><p>{body}</p></article>)}</div>
+        </section>
+
+        <section className="demo-section" id="demo">
+          <div className="container demo-layout">
+            <div className="demo-copy"><div className="section-kicker light">INTERACTIVE DEMO</div><h2>Feel the<br /><em>flow.</em></h2><p>Tap a few keys. This is the same clean QWERTY structure from the original Android project — brought to life in your browser.</p><div className="demo-stat"><strong>{wordCount}</strong><span>words explored</span></div></div>
+            <div className="keyboard-panel">
+              <div className="typing-bar"><span className="typing-prefix">rkraja://</span><span className="typed-value">{typed || "start typing..."}</span><button onClick={() => setTyped("")} aria-label="Clear typed text">×</button></div>
+              <div className="keyboard-body">{rows.map((row, rowIndex) => <div className={`key-row row-${rowIndex}`} key={rowIndex}>{row.map((key) => <button className={`key ${activeKey === key ? "is-active" : ""}`} key={key} onClick={() => pressKey(key)}>{key}</button>)}</div>)}<div className="key-row last-row"><button className="key key-wide" onClick={handleBackspace}>⌫</button><button className={`key key-space ${activeKey === "SPACE" ? "is-active" : ""}`} onClick={pressSpace}>SPACE</button><button className="key key-wide" onClick={pressSpace}>↵</button></div></div>
+              <div className="keyboard-caption"><span><span className="caption-dot" /> Interactive keyboard</span><span>QWERTY / EN</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section className="install-section container" id="install"><div className="install-card"><div><div className="section-kicker">READY WHEN YOU ARE</div><h2>Put better typing<br /><em>in your hands.</em></h2><p>Download the Android project, explore the source, and make RKRAJA Keyboard yours.</p></div><div className="install-actions"><a className="button button-primary" href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Download size={16} /> View on GitHub</a><div className="install-meta"><Check size={14} /> Open source <span /><Check size={14} /> Android native</div></div></div></section>
       </main>
+
+      <footer className="footer container"><a className="brand" href="#top"><span className="brand-mark"><Keyboard size={16} /></span><span>RKRAJA<span className="brand-muted">/</span>KEYBOARD</span></a><span>BUILT FOR BETTER EVERYDAY TYPING · 2026</span><a href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={16} /> Source</a></footer>
     </div>
   );
 }

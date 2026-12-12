@@ -1,14 +1,22 @@
 # RKRAJA Keyboard
 
-React / Express / tRPC / Drizzle starter, adapted from the Sandbox web-db-user template.
+A polished product website for RKRAJA Keyboard with an interactive QWERTY browser demo, responsive landing page, feature highlights, and installation CTA.
 
-- `pnpm dev`: development server; honors `PORT` (default 3000).
-- `pnpm build` / `pnpm start`: build and serve `dist/index.js` and `dist/public/`.
-- `pnpm db:migrate`: apply checked-in migrations. `pnpm db:push`: generate and apply new schema changes.
-- `pnpm check` / `pnpm test`: types and application tests.
+## Project layout
 
-Start with the Webdev skill's default-template guide. Platform login, storage, payments and service contracts live in its shared references; read the relevant capability before extending its helper.
+- `client/` — React/Vite website source
+- `legacy/RKRAJAKeyboard/` — complete extracted Android project supplied for this build
+- `server/` — starter server scaffold from the Manus web project
 
-`server/_core/publicConfig.ts` exposes only named public runtime values. Private keys stay server-side. The platform serves managed `/manus-storage/` assets; the application does not register a second proxy.
+## Run locally
 
-Platform configuration is readable and editable through `webdev.config`. Default settings are initial values, not enforced constraints. The agent may modify the files, commands and configuration or follow the flexible guide for another stack.
+```bash
+pnpm install
+pnpm dev:static
+```
+
+Then open `http://localhost:3000`.
+
+## Repository
+
+This project is published to [github.com/8873rishi-india/rishi](https://github.com/8873rishi-india/rishi).
