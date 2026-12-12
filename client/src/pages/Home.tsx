@@ -5,6 +5,9 @@ import {
   Download,
   Github,
   Keyboard,
+  FileText,
+  Upload,
+  Users,
   Lock,
   Menu,
   Play,
@@ -45,6 +48,9 @@ export default function Home() {
   const [typed, setTyped] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeKey, setActiveKey] = useState<string | null>(null);
+  const [setName, setSetName] = useState("");
+  const [txtFileName, setTxtFileName] = useState("");
+  const [personNames, setPersonNames] = useState<string[]>([]);
 
   const wordCount = useMemo(() => typed.trim() ? typed.trim().split(/\s+/).length : 0, [typed]);
 
@@ -62,6 +68,18 @@ export default function Home() {
 
   const handleBackspace = () => setTyped((current) => current.slice(0, -1));
 
+  const handleTxtUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setTxtFileName(file.name);
+    const reader = new FileReader();
+    reader.onload = () => {
+      const names = String(reader.result || "").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
+      setPersonNames(names);
+    };
+    reader.readAsText(file);
+  };
+
   return (
     <div className="site-shell">
       <header className="nav-wrap">
@@ -73,6 +91,7 @@ export default function Home() {
           <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
             <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
             <a href="#demo" onClick={() => setMenuOpen(false)}>Try it</a>
+            <a href="#txt-upload" onClick={() => setMenuOpen(false)}>TXT sets</a>
             <a href="#install" onClick={() => setMenuOpen(false)}>Install</a>
             <a className="nav-github" href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={15} /> GitHub</a>
           </div>
@@ -128,6 +147,19 @@ export default function Home() {
               <div className="keyboard-body">{rows.map((row, rowIndex) => <div className={`key-row row-${rowIndex}`} key={rowIndex}>{row.map((key) => <button className={`key ${activeKey === key ? "is-active" : ""}`} key={key} onClick={() => pressKey(key)}>{key}</button>)}</div>)}<div className="key-row last-row"><button className="key key-wide" onClick={handleBackspace}>⌫</button><button className={`key key-space ${activeKey === "SPACE" ? "is-active" : ""}`} onClick={pressSpace}>SPACE</button><button className="key key-wide" onClick={pressSpace}>↵</button></div></div>
               <div className="keyboard-caption"><span><span className="caption-dot" /> Interactive keyboard</span><span>QWERTY / EN</span></div>
             </div>
+          </div>
+        </section>
+
+        <section className="txt-section container" id="txt-upload">
+          <div className="section-kicker">PERSON NAME SET</div>
+          <div className="txt-heading"><div><h2>Bring your<br /><em>people in.</em></h2><p>Give your TXT list a name, upload it, and keep every person set ready to use.</p></div><div className="txt-badge"><Users size={17} /> TXT / PERSONS</div></div>
+          <div className="txt-upload-grid">
+            <div className="txt-form-card">
+              <label>Set name<input value={setName} onChange={(event) => setSetName(event.target.value)} placeholder="e.g. My contacts" /></label>
+              <label className="file-drop"><input type="file" accept=".txt,text/plain" onChange={handleTxtUpload} /><span className="file-icon"><Upload size={19} /></span><strong>{txtFileName || "Upload a TXT file"}</strong><small>{txtFileName ? "File ready to preview" : "One person name per line"}</small></label>
+              <div className="txt-form-meta"><FileText size={14} /> {personNames.length ? `${personNames.length} names imported` : "TXT files only"}</div>
+            </div>
+            <div className="txt-preview-card"><div className="preview-top"><span>SET PREVIEW</span><span className="preview-status"><span className="caption-dot" /> READY</span></div><h3>{setName || "Untitled person set"}</h3>{personNames.length ? <div className="name-list">{personNames.slice(0, 6).map((name, index) => <div className="name-row" key={`${name}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{name}</strong></div>)}{personNames.length > 6 && <div className="more-names">+ {personNames.length - 6} more names</div>}</div> : <div className="empty-preview"><Users size={25} /><span>Your uploaded names will appear here.</span></div>}</div>
           </div>
         </section>
 
