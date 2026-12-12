@@ -120,3 +120,15 @@ h2 { margin:0; font:700 clamp(41px,5vw,64px)/.99 'Space Grotesk'; letter-spacing
 .empty-preview { min-height:190px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:13px; color:#7f8b92; font:11px 'DM Mono'; text-align:center; }
 .empty-preview svg { color:#aab5b0; }
 @media (max-width:800px){.txt-heading{display:block}.txt-badge{display:inline-flex;margin-top:23px}.txt-upload-grid{grid-template-columns:1fr}.txt-section{padding-bottom:75px}}
+
+.control-list { display:flex; flex-direction:column; gap:8px; margin-top:19px; }
+.control-toggle,.control-action,.prefix-field { width:100%; min-height:47px; display:flex; align-items:center; justify-content:space-between; gap:13px; border:1px solid #2d2b2a; border-radius:4px; background:#191616; color:#173cff; padding:0 14px; font:500 12px 'Space Grotesk'; text-align:left; cursor:pointer; }
+.control-toggle:hover,.control-action:hover { background:#211d1e; }
+.control-toggle span,.control-action span,.prefix-field span { display:flex; align-items:center; gap:8px; }
+.control-toggle i { width:36px; height:20px; display:block; position:relative; border-radius:99px; background:#343447; transition:background .15s; }
+.control-toggle i b { display:block; position:absolute; top:2px; left:2px; width:16px; height:16px; border-radius:50%; background:#8e8e97; transition:transform .15s, background .15s; }
+.control-toggle i.is-on { background:#292f77; }.control-toggle i.is-on b { transform:translateX(16px); background:#465ddd; }
+.control-action { justify-content:center; min-height:52px; flex-direction:column; gap:3px; text-align:center; }.control-action small { color:#aaa4a5; font:9px 'DM Mono'; letter-spacing:.08em; text-transform:uppercase; }
+.prefix-field { flex-direction:column; align-items:stretch; gap:8px; padding:10px 13px; }.prefix-field span { color:#173cff; font-size:11px; }.prefix-field input { width:100%; border:0; border-bottom:1px solid #393233; background:transparent; color:#e6e4dd; outline:none; padding:4px 0; font:12px 'DM Mono'; }.prefix-field input::placeholder { color:#777174; }
+.txt-button-row { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-top:8px; }.txt-button-row .control-action { min-height:64px; }.file-action { position:relative; overflow:hidden; }.file-action input { position:absolute; inset:0; opacity:0; cursor:pointer; }.control-action.danger { color:#ff6d4c; }.prefix-preview { color:#9da8ad; font:10px 'DM Mono'; margin-top:-12px; }
+@media (max-width:800px){.txt-button-row{grid-template-columns:1fr}.control-toggle,.control-action,.prefix-field{min-height:51px}}
