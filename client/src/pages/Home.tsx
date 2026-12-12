@@ -64,7 +64,9 @@ export default function Home() {
   const [autoSpeed, setAutoSpeed] = useState("Medium");
   const [pasteSpeed, setPasteSpeed] = useState("Medium");
   const [headerName, setHeaderName] = useState("");
-  const [prefixCode, setPrefixCode] = useState("");
+  const [prefixCode, setPrefixCode] = useState("@");
+  const [nameBeforeTxt, setNameBeforeTxt] = useState(true);
+  const [tagDelay, setTagDelay] = useState("3");
 
   const wordCount = useMemo(() => typed.trim() ? typed.trim().split(/\s+/).length : 0, [typed]);
 
@@ -187,13 +189,15 @@ export default function Home() {
                 <button className="control-action" onClick={() => cycleSpeed(pasteSpeed, setPasteSpeed)}><span><ClipboardPaste size={18} /> PASTE SPEED</span><small>{pasteSpeed}</small></button>
                 <label className="prefix-field"><span><Pencil size={17} /> PREFIX CODE</span><input value={prefixCode} onChange={(event) => setPrefixCode(event.target.value)} placeholder="Optional prefix" /></label>
                 <label className="prefix-field"><span><Pencil size={17} /> HEADER NAME</span><input value={headerName} onChange={(event) => setHeaderName(event.target.value)} placeholder="Set header name" /></label>
+                <button className="control-toggle" onClick={() => setNameBeforeTxt(!nameBeforeTxt)}><span>🏷️ &nbsp; Name Before TXT Line</span><i className={nameBeforeTxt ? "is-on" : ""}><b /></i></button>
+                <label className="prefix-field"><span><Pin size={17} /> TAG REPLY DELAY</span><select value={tagDelay} onChange={(event) => setTagDelay(event.target.value)}><option value="3">3 seconds</option><option value="4">4 seconds</option><option value="5">5 seconds</option></select></label>
                 <button className="control-toggle" onClick={() => setShowHeader(!showHeader)}><span>📝 &nbsp; Show Header Above Keyboard</span><i className={showHeader ? "is-on" : ""}><b /></i></button>
                 <button className="control-toggle" onClick={() => setHeaderBeforeLine(!headerBeforeLine)}><span><Pin size={18} /> Header Before TXT Line</span><i className={headerBeforeLine ? "is-on" : ""}><b /></i></button>
               </div>
               <div className="txt-button-row"><label className="control-action file-action"><input type="file" accept=".txt,text/plain" onChange={handleTxtUpload} /><span><FileText size={17} /> IMPORT TXT FILE</span></label><button className="control-action" onClick={() => setPersonNames((names) => [...names])}><span><FolderOpen size={17} /> CHECK TXT FILE</span></button><button className="control-action danger" onClick={removeTxtFile}><span><Trash2 size={17} /> REMOVE TXT FILE</span></button></div>
               <div className="txt-form-meta"><FileText size={14} /> {personNames.length ? `${personNames.length} names imported` : "TXT files only"}</div>
             </div>
-            <div className="txt-preview-card"><div className="preview-top"><span>SET PREVIEW</span><span className="preview-status"><span className="caption-dot" /> READY</span></div><h3>{headerName || setName || "Untitled person set"}</h3>{prefixCode && <div className="prefix-preview">Prefix: {prefixCode}</div>}{personNames.length ? <div className="name-list">{personNames.slice(0, 6).map((name, index) => <div className="name-row" key={`${name}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{name}</strong></div>)}{personNames.length > 6 && <div className="more-names">+ {personNames.length - 6} more names</div>}</div> : <div className="empty-preview"><Users size={25} /><span>Your uploaded names will appear here.</span></div>}</div>
+            <div className="txt-preview-card"><div className="preview-top"><span>SET PREVIEW</span><span className="preview-status"><span className="caption-dot" /> READY</span></div><h3>{headerName || setName || "Untitled person set"}</h3>{prefixCode && <div className="prefix-preview">Tag: {prefixCode}{setName || "person"} · Reply delay: {tagDelay}s · {nameBeforeTxt ? "name before TXT" : "TXT only"}</div>}{personNames.length ? <div className="name-list">{personNames.slice(0, 6).map((name, index) => <div className="name-row" key={`${name}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{name}</strong></div>)}{personNames.length > 6 && <div className="more-names">+ {personNames.length - 6} more names</div>}</div> : <div className="empty-preview"><Users size={25} /><span>Your uploaded names will appear here.</span></div>}</div>
           </div>
         </section>
 
