@@ -67,6 +67,10 @@ export default function Home() {
   const [prefixCode, setPrefixCode] = useState("@");
   const [nameBeforeTxt, setNameBeforeTxt] = useState(true);
   const [tagDelay, setTagDelay] = useState("3");
+  const [taggedPerson, setTaggedPerson] = useState("");
+  const [replyText, setReplyText] = useState("Thanks for your message!");
+  const [replyState, setReplyState] = useState<"idle" | "typing" | "sent">("idle");
+  const [replyLog, setReplyLog] = useState<string[]>([]);
 
   const wordCount = useMemo(() => typed.trim() ? typed.trim().split(/\s+/).length : 0, [typed]);
 
@@ -90,6 +94,17 @@ export default function Home() {
   const removeTxtFile = () => {
     setTxtFileName("");
     setPersonNames([]);
+    setTaggedPerson("");
+    setReplyLog([]);
+  };
+  const sendTaggedReply = () => {
+    const person = taggedPerson.trim() || setName.trim() || personNames[0] || "person";
+    setTaggedPerson(person);
+    setReplyState("typing");
+    window.setTimeout(() => {
+      setReplyState("sent");
+      setReplyLog((current) => [`@${person}: ${replyText}`, ...current].slice(0, 4));
+    }, Number(tagDelay) * 1000);
   };
 
   const handleTxtUpload = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -198,6 +213,11 @@ export default function Home() {
               <div className="txt-form-meta"><FileText size={14} /> {personNames.length ? `${personNames.length} names imported` : "TXT files only"}</div>
             </div>
             <div className="txt-preview-card"><div className="preview-top"><span>SET PREVIEW</span><span className="preview-status"><span className="caption-dot" /> READY</span></div><h3>{headerName || setName || "Untitled person set"}</h3>{prefixCode && <div className="prefix-preview">Tag: {prefixCode}{setName || "person"} · Reply delay: {tagDelay}s · {nameBeforeTxt ? "name before TXT" : "TXT only"}</div>}{personNames.length ? <div className="name-list">{personNames.slice(0, 6).map((name, index) => <div className="name-row" key={`${name}-${index}`}><span>{String(index + 1).padStart(2, "0")}</span><strong>{name}</strong></div>)}{personNames.length > 6 && <div className="more-names">+ {personNames.length - 6} more names</div>}</div> : <div className="empty-preview"><Users size={25} /><span>Your uploaded names will appear here.</span></div>}</div>
+          </div>
+          <div className="reply-console">
+            <div className="reply-console-head"><div><div className="section-kicker light">TAGGED REPLY</div><h3>Reply to the right person.</h3></div><span className={`reply-pill ${replyState}`}><span /> {replyState === "typing" ? `WAITING ${tagDelay}S` : replyState === "sent" ? "REPLY SENT" : "READY"}</span></div>
+            <div className="reply-fields"><label>Tag person<select value={taggedPerson} onChange={(event) => setTaggedPerson(event.target.value)}><option value="">Select a TXT person</option>{personNames.map((name, index) => <option value={name} key={`${name}-${index}`}>{prefixCode}{name}</option>)}{!personNames.length && setName && <option value={setName}>{prefixCode}{setName}</option>}</select></label><label>Reply message<textarea value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={2} /></label><button className="button button-primary reply-button" onClick={sendTaggedReply} disabled={replyState === "typing"}>Send after {tagDelay}s <Pin size={15} /></button></div>
+            {replyLog.length > 0 && <div className="reply-log">{replyLog.map((entry, index) => <div key={`${entry}-${index}`}><span>✓</span>{entry}</div>)}</div>}
           </div>
         </section>
 
