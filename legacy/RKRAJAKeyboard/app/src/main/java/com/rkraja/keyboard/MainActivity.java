@@ -17,6 +17,8 @@ import android.widget.Spinner;
 import android.widget.ArrayAdapter;
 import android.widget.Switch;
 import android.widget.TextView;
+import android.view.inputmethod.InputMethodManager;
+import android.content.Context;
 import java.io.BufferedReader;
 import java.io.InputStream;
 import java.io.InputStreamReader;
@@ -53,7 +55,8 @@ public class MainActivity extends Activity {
         action("📄  IMPORT TXT FILE", v -> pickTxt(), root);
         action("📂  CHECK TXT FILE", v -> showNames(), root);
         action("🗑  REMOVE TXT FILE", v -> { names.clear(); AppSettings.putNames(this, names); fileStatus.setText("TXT file removed"); }, root);
-        setName = field("SET NAME", AppSettings.getString(this, "set_name", ""), root); setName.setOnFocusChangeListener((v, has) -> { if (!has) AppSettings.putString(this, "set_name", setName.getText().toString()); });
+        setName = field("SET NAME", AppSettings.getString(this, "set_name", ""), root); setName.setOnFocusChangeListener((v, has) -> { if (!has) saveSetName(); });
+        action("SAVE SET NAME", v -> saveSetName(), root);
         prefixCode = field("PREFIX CODE", AppSettings.getString(this, "prefix_code", "@"), root); prefixCode.setOnFocusChangeListener((v, has) -> { if (!has) AppSettings.putString(this, "prefix_code", prefixCode.getText().toString()); });
         headerName = field("HEADER NAME", AppSettings.getString(this, "header_name", ""), root); headerName.setOnFocusChangeListener((v, has) -> { if (!has) AppSettings.putString(this, "header_name", headerName.getText().toString()); });
         toggle("📝  Show Header Above Keyboard", "show_header", true, root);
@@ -67,7 +70,8 @@ public class MainActivity extends Activity {
         action("▶  RUN BUILT-IN RA-KEYBOARD WORKFLOW", v -> { showNames(); fileStatus.setText("Select persons in the keyboard and press TAG ALL to send after the selected delay"); }, root);
         scroll.addView(root); setContentView(scroll);
     }
-    private EditText field(String label, String value, LinearLayout root) { TextView l = title(label, 15); root.addView(l); EditText e = new EditText(this); e.setText(value); e.setTextColor(Color.DKGRAY); e.setSingleLine(true); root.addView(e, new LinearLayout.LayoutParams(-1, 58)); return e; }
+    private EditText field(String label, String value, LinearLayout root) { TextView l = title(label, 15); root.addView(l); EditText e = new EditText(this); e.setText(value); e.setHint("Tap here and type"); e.setTextColor(Color.DKGRAY); e.setHintTextColor(Color.GRAY); e.setTextSize(18); e.setSingleLine(true); e.setFocusable(true); e.setFocusableInTouchMode(true); e.setClickable(true); e.setSelectAllOnFocus(false); e.setOnClickListener(v -> { e.requestFocus(); InputMethodManager keyboard = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE); if (keyboard != null) keyboard.showSoftInput(e, InputMethodManager.SHOW_IMPLICIT); }); root.addView(e, new LinearLayout.LayoutParams(-1, 64)); return e; }
+    private void saveSetName() { if (setName == null) return; String value = setName.getText().toString().trim(); AppSettings.putString(this, "set_name", value); if (fileStatus != null) fileStatus.setText(value.isEmpty() ? "Set name cleared" : "Set name saved: " + value); setName.clearFocus(); }
     private void cycleSpeed(String key) { String current = AppSettings.getString(this, key, "Medium"); String next = current.equals("Slow") ? "Medium" : current.equals("Medium") ? "Fast" : "Slow"; AppSettings.putString(this, key, next); fileStatus.setText(key + ": " + next); }
     private void pickTxt() { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.setType("text/plain"); i.addCategory(Intent.CATEGORY_OPENABLE); startActivityForResult(i, PICK_TXT); }
     @Override protected void onActivityResult(int request, int result, Intent data) { super.onActivityResult(request, result, data); if (request != PICK_TXT || result != RESULT_OK || data == null) return; try { InputStream in = getContentResolver().openInputStream(data.getData()); BufferedReader r = new BufferedReader(new InputStreamReader(in)); names.clear(); String line; while ((line = r.readLine()) != null) if (!line.trim().isEmpty()) names.add(line.trim()); r.close(); AppSettings.putNames(this, names); fileStatus.setText(names.size() + " person names imported"); } catch (Exception e) { fileStatus.setText("Could not read TXT file"); } }
