@@ -68,6 +68,7 @@ export default function Home() {
   const [nameBeforeTxt, setNameBeforeTxt] = useState(true);
   const [tagDelay, setTagDelay] = useState("3");
   const [taggedPerson, setTaggedPerson] = useState("");
+  const [selectedPeople, setSelectedPeople] = useState<string[]>([]);
   const [replyText, setReplyText] = useState("Thanks for your message!");
   const [replyState, setReplyState] = useState<"idle" | "typing" | "sent">("idle");
   const [replyLog, setReplyLog] = useState<string[]>([]);
@@ -95,15 +96,19 @@ export default function Home() {
     setTxtFileName("");
     setPersonNames([]);
     setTaggedPerson("");
+    setSelectedPeople([]);
     setReplyLog([]);
   };
+  const togglePerson = (person: string) => {
+    setSelectedPeople((current) => current.includes(person) ? current.filter((name) => name !== person) : [...current, person]);
+  };
+  const selectAllPeople = () => setSelectedPeople(selectedPeople.length === personNames.length ? [] : personNames);
   const sendTaggedReply = () => {
-    const person = taggedPerson.trim() || setName.trim() || personNames[0] || "person";
-    setTaggedPerson(person);
+    const people = selectedPeople.length ? selectedPeople : [taggedPerson.trim() || setName.trim() || personNames[0] || "person"];
     setReplyState("typing");
     window.setTimeout(() => {
       setReplyState("sent");
-      setReplyLog((current) => [`@${person}: ${replyText}`, ...current].slice(0, 4));
+      setReplyLog((current) => [...people.map((person) => `@${person}: ${replyText}`), ...current].slice(0, 8));
     }, Number(tagDelay) * 1000);
   };
 
@@ -216,7 +221,7 @@ export default function Home() {
           </div>
           <div className="reply-console">
             <div className="reply-console-head"><div><div className="section-kicker light">TAGGED REPLY</div><h3>Reply to the right person.</h3></div><span className={`reply-pill ${replyState}`}><span /> {replyState === "typing" ? `WAITING ${tagDelay}S` : replyState === "sent" ? "REPLY SENT" : "READY"}</span></div>
-            <div className="reply-fields"><label>Tag person<select value={taggedPerson} onChange={(event) => setTaggedPerson(event.target.value)}><option value="">Select a TXT person</option>{personNames.map((name, index) => <option value={name} key={`${name}-${index}`}>{prefixCode}{name}</option>)}{!personNames.length && setName && <option value={setName}>{prefixCode}{setName}</option>}</select></label><label>Reply message<textarea value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={2} /></label><button className="button button-primary reply-button" onClick={sendTaggedReply} disabled={replyState === "typing"}>Send after {tagDelay}s <Pin size={15} /></button></div>
+            <div className="reply-fields"><div className="multi-tag-field"><div className="multi-tag-label"><span>Tag persons</span><button onClick={selectAllPeople}>{selectedPeople.length === personNames.length && personNames.length ? "Clear all" : "Select all"}</button></div><div className="person-picker">{personNames.length ? personNames.map((name, index) => <button className={`person-chip ${selectedPeople.includes(name) ? "selected" : ""}`} onClick={() => togglePerson(name)} key={`${name}-${index}`}><span>{selectedPeople.includes(name) ? "✓" : "@"}</span>{name}</button>) : <select value={taggedPerson} onChange={(event) => setTaggedPerson(event.target.value)}><option value="">Select a TXT person</option>{setName && <option value={setName}>{prefixCode}{setName}</option>}</select>}</div><small className="selected-count">{selectedPeople.length ? `${selectedPeople.length} persons selected` : "Select multiple persons from your TXT file"}</small></div><label>Reply message<textarea value={replyText} onChange={(event) => setReplyText(event.target.value)} rows={2} /></label><button className="button button-primary reply-button" onClick={sendTaggedReply} disabled={replyState === "typing"}>Send to {selectedPeople.length || 1} person{selectedPeople.length === 1 ? "" : "s"} <Pin size={15} /></button></div>
             {replyLog.length > 0 && <div className="reply-log">{replyLog.map((entry, index) => <div key={`${entry}-${index}`}><span>✓</span>{entry}</div>)}</div>}
           </div>
         </section>
