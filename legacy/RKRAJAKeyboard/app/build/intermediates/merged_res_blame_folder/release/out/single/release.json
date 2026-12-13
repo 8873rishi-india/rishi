@@ -1,0 +1,66 @@
+[
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/xml_xml.xml.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/xml/xml.xml"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-xhdpi_ic_launcher_round.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-xhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-mdpi_ic_launcher.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-mdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-hdpi_ic_launcher.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-hdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-mdpi_ic_launcher_round.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-mdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/layout_activity_main.xml.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-xxhdpi_ic_launcher.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-xxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/drawable-anydpi-v24_ic_launcher_foreground.xml.flat",
+        "source": "com.rkraja.keyboard.app-pngs-10:/drawable-anydpi-v24/ic_launcher_foreground.xml"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-xxxhdpi_ic_launcher.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-xxxhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-xhdpi_ic_launcher.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-xhdpi/ic_launcher.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-xxhdpi_ic_launcher_round.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-xxhdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-anydpi-v26_ic_launcher_round.xml.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-anydpi-v26/ic_launcher_round.xml"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-hdpi_ic_launcher_round.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-hdpi/ic_launcher_round.png"
+    },
+    {
+        "merged": "com.rkraja.keyboard.app-merged_res-14:/mipmap-xxxhdpi_ic_launcher_round.png.flat",
+        "source": "com.rkraja.keyboard.app-main-15:/mipmap-xxxhdpi/ic_launcher_round.png"
+    }
+]
