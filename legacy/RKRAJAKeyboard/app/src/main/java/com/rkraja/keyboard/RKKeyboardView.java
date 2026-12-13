@@ -10,13 +10,6 @@ import android.widget.Button;
 import android.widget.LinearLayout;
 
 public class RKKeyboardView extends LinearLayout {
-    private static final int PANEL_COLOR = Color.rgb(224, 227, 231);
-    private static final int KEY_COLOR = Color.rgb(255, 255, 255);
-    private static final int KEY_TEXT = Color.rgb(32, 33, 36);
-    private static final int TOOL_COLOR = Color.rgb(95, 99, 104);
-    private static final int TOOL_TEXT = Color.WHITE;
-    private static final int ENTER_COLOR = Color.rgb(66, 133, 244);
-
     private final RKKeyboardService service;
 
     public RKKeyboardView(Context context) {
@@ -24,56 +17,36 @@ public class RKKeyboardView extends LinearLayout {
         service = (RKKeyboardService) context;
         setOrientation(VERTICAL);
         setGravity(Gravity.CENTER);
-        setBackgroundColor(PANEL_COLOR);
-        setPadding(dp(4), dp(4), dp(4), dp(4));
+        setBackgroundColor(Color.BLACK);
+        setPadding(dp(4), dp(5), dp(4), dp(5));
 
-        addQuickActions(context);
         if (AppSettings.getBoolean(context, "number_row", true)) {
             addKeyRow(new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"});
         }
         addKeyRow(new String[]{"Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"});
         addKeyRow(new String[]{"A", "S", "D", "F", "G", "H", "J", "K", "L"});
-        addBottomLetterRow();
-        addBottomActions(context);
-    }
+        addKeyRow(new String[]{"Z", "X", "C", "V", "B", "N", "M"});
 
-    private void addQuickActions(Context context) {
-        LinearLayout row = createRow(context);
-        addButton(row, "PASTE", v -> service.pasteClipboard(), 2, true, TOOL_COLOR);
-        addButton(row, "AUTO TXT", v -> service.autoTypeTxt(), 3, true, TOOL_COLOR);
-        addButton(row, "TAG ALL", v -> service.tagAll(), 3, true, TOOL_COLOR);
-        addView(row, new LinearLayout.LayoutParams(-1, dp(38)));
+        LinearLayout featureRow = createRow(context);
+        addButton(featureRow, "PASTE", v -> service.pasteClipboard(), 2, true, Color.rgb(70, 70, 70));
+        addButton(featureRow, "AUTO TXT", v -> service.autoTypeTxt(), 3, true, Color.rgb(70, 70, 70));
+        addButton(featureRow, "TAG ALL", v -> service.tagAll(), 3, true, Color.rgb(70, 70, 70));
+        addView(featureRow, new LinearLayout.LayoutParams(-1, dp(48)));
+
+        LinearLayout bottomRow = createRow(context);
+        addButton(bottomRow, "DEL", v -> service.deleteOne(), 2, true, Color.rgb(70, 70, 70));
+        addButton(bottomRow, "SPACE", v -> service.typeText(" "), 5, false, Color.WHITE);
+        addButton(bottomRow, "ENTER", v -> service.typeText("\n"), 2, true, Color.rgb(70, 110, 190));
+        addView(bottomRow, new LinearLayout.LayoutParams(-1, dp(52)));
     }
 
     private void addKeyRow(String[] keys) {
         LinearLayout row = createRow(getContext());
         for (String key : keys) {
             final String value = key;
-            addButton(row, value, v -> service.typeText(value), 1, false, KEY_COLOR);
+            addButton(row, value, v -> service.typeText(value), 1, false, Color.WHITE);
         }
-        addView(row, new LinearLayout.LayoutParams(-1, dp(48)));
-    }
-
-    private void addBottomLetterRow() {
-        LinearLayout row = createRow(getContext());
-        addButton(row, "Z", v -> service.typeText("Z"), 1, false, KEY_COLOR);
-        addButton(row, "X", v -> service.typeText("X"), 1, false, KEY_COLOR);
-        addButton(row, "C", v -> service.typeText("C"), 1, false, KEY_COLOR);
-        addButton(row, "V", v -> service.typeText("V"), 1, false, KEY_COLOR);
-        addButton(row, "B", v -> service.typeText("B"), 1, false, KEY_COLOR);
-        addButton(row, "N", v -> service.typeText("N"), 1, false, KEY_COLOR);
-        addButton(row, "M", v -> service.typeText("M"), 1, false, KEY_COLOR);
-        addButton(row, "DEL", v -> service.deleteOne(), 2, true, TOOL_COLOR);
-        addView(row, new LinearLayout.LayoutParams(-1, dp(48)));
-    }
-
-    private void addBottomActions(Context context) {
-        LinearLayout row = createRow(context);
-        addButton(row, ",", v -> service.typeText(","), 1, false, KEY_COLOR);
-        addButton(row, "SPACE", v -> service.typeText(" "), 4, false, KEY_COLOR);
-        addButton(row, ".", v -> service.typeText("."), 1, false, KEY_COLOR);
-        addButton(row, "ENTER", v -> service.typeText("\n"), 2, true, ENTER_COLOR);
-        addView(row, new LinearLayout.LayoutParams(-1, dp(48)));
+        addView(row, new LinearLayout.LayoutParams(-1, dp(52)));
     }
 
     private LinearLayout createRow(Context context) {
@@ -83,10 +56,10 @@ public class RKKeyboardView extends LinearLayout {
         return row;
     }
 
-    private void addButton(LinearLayout row, String text, OnClickListener click, int weight, boolean compact, int color) {
+    private void addButton(LinearLayout row, String text, OnClickListener click, int weight, boolean compact, int backgroundColor) {
         Button button = new Button(getContext());
         button.setText(text);
-        button.setTextColor(color == KEY_COLOR ? KEY_TEXT : TOOL_TEXT);
+        button.setTextColor(backgroundColor == Color.WHITE ? Color.BLACK : Color.WHITE);
         button.setTextSize(compact ? 10 : 18);
         button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         button.setGravity(Gravity.CENTER);
@@ -101,13 +74,13 @@ public class RKKeyboardView extends LinearLayout {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) button.setStateListAnimator(null);
 
         GradientDrawable background = new GradientDrawable();
-        background.setColor(color);
+        background.setColor(backgroundColor);
         background.setCornerRadius(dp(compact ? 8 : 7));
         button.setBackground(background);
         button.setContentDescription(text);
         button.setOnClickListener(click);
 
-        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(40), weight);
+        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, dp(44), weight);
         params.setMargins(dp(2), dp(2), dp(2), dp(2));
         row.addView(button, params);
     }
