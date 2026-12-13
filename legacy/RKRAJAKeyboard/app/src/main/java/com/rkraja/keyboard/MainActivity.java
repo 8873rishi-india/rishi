@@ -28,6 +28,7 @@ public class MainActivity extends Activity {
     private TextView fileStatus;
     private EditText setName, headerName, prefixCode;
     private Spinner delaySpinner;
+    private Spinner txtDelaySpinner;
     private List<String> names = new ArrayList<>();
     private int blue = Color.rgb(35, 62, 255);
 
@@ -58,7 +59,9 @@ public class MainActivity extends Activity {
         toggle("📝  Show Header Above Keyboard", "show_header", true, root);
         toggle("📌  Header Before TXT Line", "header_before_line", true, root);
         toggle("🏷️  Name Before TXT Line", "name_before_txt", true, root);
-        TextView delayLabel = title("TAG REPLY DELAY", 17); root.addView(delayLabel);
+        TextView txtDelayLabel = title("TXT REPLY DELAY (EACH PERSON)", 17); root.addView(txtDelayLabel);
+        txtDelaySpinner = new Spinner(this); String[] txtDelays = {"1 second", "2 seconds", "3 seconds", "5 seconds", "10 seconds"}; txtDelaySpinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, txtDelays)); int savedTxtDelay = AppSettings.getInt(this, "txt_reply_delay", 3); int txtPos = savedTxtDelay == 1 ? 0 : savedTxtDelay == 2 ? 1 : savedTxtDelay == 5 ? 3 : savedTxtDelay >= 10 ? 4 : 2; txtDelaySpinner.setSelection(txtPos); txtDelaySpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() { public void onNothingSelected(android.widget.AdapterView<?> p) {} public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) { int[] seconds = {1, 2, 3, 5, 10}; AppSettings.putInt(MainActivity.this, "txt_reply_delay", seconds[pos]); }}); root.addView(txtDelaySpinner);
+        TextView delayLabel = title("@ TAG REPLY DELAY", 17); root.addView(delayLabel);
         delaySpinner = new Spinner(this); String[] delays = {"3 seconds", "4 seconds", "5 seconds"}; delaySpinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, delays)); delaySpinner.setSelection(Math.max(0, Math.min(2, AppSettings.getInt(this, "tag_delay", 3) - 3))); delaySpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() { public void onNothingSelected(android.widget.AdapterView<?> p) {} public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) { AppSettings.putInt(MainActivity.this, "tag_delay", pos + 3); }}); root.addView(delaySpinner);
         fileStatus = new TextView(this); fileStatus.setTextColor(Color.DKGRAY); fileStatus.setTextSize(14); fileStatus.setPadding(0, 16, 0, 16); root.addView(fileStatus);
         action("▶  RUN BUILT-IN RA-KEYBOARD WORKFLOW", v -> { showNames(); fileStatus.setText("Select persons in the keyboard and press TAG ALL to send after the selected delay"); }, root);
