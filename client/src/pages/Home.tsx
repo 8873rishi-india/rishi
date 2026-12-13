@@ -74,6 +74,7 @@ export default function Home() {
   const [replyLog, setReplyLog] = useState<string[]>([]);
 
   const wordCount = useMemo(() => typed.trim() ? typed.trim().split(/\s+/).length : 0, [typed]);
+  const workflowStage = replyState === "sent" ? 4 : replyState === "typing" ? 3 : selectedPeople.length ? 2 : personNames.length ? 1 : 0;
 
   const pressKey = (key: string) => {
     setActiveKey(key);
@@ -197,6 +198,11 @@ export default function Home() {
         <section className="txt-section container" id="txt-upload">
           <div className="section-kicker">PERSON NAME SET</div>
           <div className="txt-heading"><div><h2>Bring your<br /><em>people in.</em></h2><p>Give your TXT list a name, upload it, and keep every person set ready to use.</p></div><div className="txt-badge"><Users size={17} /> TXT / PERSONS</div></div>
+          <div className="built-in-workflow">
+            <div className="workflow-title"><div><span className="workflow-kicker">BUILT-IN WORKFLOW</span><h3>TXT to tagged reply</h3></div><span className="workflow-status">{replyState === "typing" ? "RUNNING" : replyState === "sent" ? "COMPLETED" : "READY"}</span></div>
+            <div className="workflow-steps">{[["01", "Upload TXT"], ["02", "Select people"], ["03", "Add @ tag"], ["04", "Reply after delay"]].map(([number, label], index) => <div className={`workflow-step ${workflowStage >= index + 1 ? "done" : ""}`} key={number}><span>{workflowStage >= index + 1 ? "✓" : number}</span><strong>{label}</strong>{index < 3 && <i />}</div>)}</div>
+            <p>Upload once, choose multiple names, then send the same reply workflow to every selected `@person`.</p>
+          </div>
           <div className="txt-upload-grid">
             <div className="txt-form-card">
               <label>Set name<input value={setName} onChange={(event) => setSetName(event.target.value)} placeholder="e.g. My contacts" /></label>
