@@ -129,9 +129,9 @@ export default function Home() {
     <div className="site-shell">
       <header className="nav-wrap">
         <nav className="nav container">
-          <a className="brand" href="#top" aria-label="RKRAJA Keyboard home">
+          <a className="brand" href="#top" aria-label="Ra-keyboard home">
             <span className="brand-mark"><Keyboard size={18} strokeWidth={2.5} /></span>
-            <span>RKRAJA<span className="brand-muted">/</span>KEYBOARD</span>
+            <span>RA<span className="brand-muted">/</span>KEYBOARD</span>
           </a>
           <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
             <a href="#features" onClick={() => setMenuOpen(false)}>Features</a>
@@ -151,7 +151,7 @@ export default function Home() {
           <div className="hero-copy">
             <div className="eyebrow"><span className="eyebrow-dot" /> OPEN SOURCE AND ANDROID READY</div>
             <h1>Type like you<br /><em>mean it.</em></h1>
-            <p className="hero-lede">RKRAJA Keyboard is a focused, fast, and familiar keyboard experience for Android. No noise. Just the keys you need.</p>
+            <p className="hero-lede">Ra-keyboard is a focused, fast, and familiar keyboard experience for Android. No noise. Just the keys you need.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#install">Get the keyboard <ArrowRight size={16} /></a>
               <a className="button button-ghost" href="#demo"><Play size={15} fill="currentColor" /> Try the demo</a>
@@ -179,8 +179,8 @@ export default function Home() {
         <section className="marquee"><div className="marquee-inner"><span>LESS DISTRACTION</span><b>✳</b><span>MORE EXPRESSION</span><b>✳</b><span>LESS DISTRACTION</span><b>✳</b><span>MORE EXPRESSION</span></div></section>
 
         <section className="intro container" id="features">
-          <div className="section-kicker">WHY RKRAJA</div>
-          <div className="intro-heading"><h2>The keyboard should<br /><em>disappear.</em></h2><p>Good tools get out of the way. We kept RKRAJA Keyboard intentionally simple so your ideas can stay in focus.</p></div>
+          <div className="section-kicker">WHY RA-KEYBOARD</div>
+          <div className="intro-heading"><h2>The keyboard should<br /><em>disappear.</em></h2><p>Good tools get out of the way. We kept Ra-keyboard intentionally simple so your ideas can stay in focus.</p></div>
           <div className="feature-grid">{features.map(({ icon: Icon, number, title, body }) => <article className="feature-card" key={number}><div className="feature-icon"><Icon size={19} /></div><div className="feature-number">{number}</div><h3>{title}</h3><p>{body}</p></article>)}</div>
         </section>
 
@@ -232,10 +232,10 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="install-section container" id="install"><div className="install-card"><div><div className="section-kicker">READY WHEN YOU ARE</div><h2>Put better typing<br /><em>in your hands.</em></h2><p>Download the Android project, explore the source, and make RKRAJA Keyboard yours.</p></div><div className="install-actions"><a className="button button-primary" href="https://github.com/8873rishi-india/rishi/raw/refs/heads/main/legacy/RKRAJAKeyboard/app/build/outputs/apk/debug/app-debug.apk" download="RKRAJAKeyboard.apk"><Download size={16} /> Download APK</a><a className="button button-ghost install-source" href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={15} /> View source on GitHub</a><div className="install-meta"><Check size={14} /> Open source <span /><Check size={14} /> Android native</div></div></div></section>
+        <section className="install-section container" id="install"><div className="install-card"><div><div className="section-kicker">READY WHEN YOU ARE</div><h2>Put better typing<br /><em>in your hands.</em></h2><p>Download the Android project, explore the source, and make Ra-keyboard yours.</p></div><div className="install-actions"><a className="button button-primary" href="https://github.com/8873rishi-india/rishi/raw/refs/heads/main/legacy/RKRAJAKeyboard/app/build/outputs/apk/debug/app-debug.apk" download="Ra-keyboard.apk"><Download size={16} /> Download APK</a><a className="button button-ghost install-source" href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={15} /> View source on GitHub</a><div className="install-meta"><Check size={14} /> Open source <span /><Check size={14} /> Android native</div></div></div></section>
       </main>
 
-      <footer className="footer container"><a className="brand" href="#top"><span className="brand-mark"><Keyboard size={16} /></span><span>RKRAJA<span className="brand-muted">/</span>KEYBOARD</span></a><span>BUILT FOR BETTER EVERYDAY TYPING · 2026</span><a href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={16} /> Source</a></footer>
+      <footer className="footer container"><a className="brand" href="#top"><span className="brand-mark"><Keyboard size={16} /></span><span>RA<span className="brand-muted">/</span>KEYBOARD</span></a><span>BUILT FOR BETTER EVERYDAY TYPING · 2026</span><a href="https://github.com/8873rishi-india/rishi" target="_blank" rel="noreferrer"><Github size={16} /> Source</a></footer>
     </div>
   );
 }

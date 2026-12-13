@@ -2,6 +2,7 @@ package com.rkraja.keyboard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
+import android.text.TextUtils;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -21,5 +22,5 @@ public final class AppSettings {
         if (raw.trim().isEmpty()) return new ArrayList<>();
         return new ArrayList<>(Arrays.asList(raw.split("\\n")));
     }
-    public static void putNames(Context c, List<String> names) { putString(c, "person_names", String.join("\n", names)); }
+    public static void putNames(Context c, List<String> names) { putString(c, "person_names", TextUtils.join("\n", names)); }
 }

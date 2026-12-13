@@ -1,6 +1,6 @@
-# RKRAJA Keyboard
+# Ra-keyboard
 
-A polished product website for RKRAJA Keyboard with an interactive QWERTY browser demo, responsive landing page, feature highlights, and installation CTA.
+A polished product website for Ra-keyboard with an interactive QWERTY browser demo, responsive landing page, feature highlights, and installation CTA.
 
 ## Project layout
 

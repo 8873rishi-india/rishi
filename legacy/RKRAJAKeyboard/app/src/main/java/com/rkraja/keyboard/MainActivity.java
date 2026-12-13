@@ -5,6 +5,7 @@ import android.content.Intent;
 import android.graphics.Color;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.TextUtils;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
@@ -42,7 +43,7 @@ public class MainActivity extends Activity {
 
     private void buildScreen() {
         ScrollView scroll = new ScrollView(this); LinearLayout root = column();
-        TextView heading = title("RKRAJA Keyboard", 28); heading.setTextColor(Color.WHITE); heading.setBackgroundColor(Color.BLACK); heading.setGravity(Gravity.CENTER); root.addView(heading, new LinearLayout.LayoutParams(-1, 78));
+        TextView heading = title("Ra-keyboard", 28); heading.setTextColor(Color.WHITE); heading.setBackgroundColor(Color.BLACK); heading.setGravity(Gravity.CENTER); root.addView(heading, new LinearLayout.LayoutParams(-1, 78));
         toggle("🔢  Number Row ON / OFF", "number_row", true, root);
         toggle("⌨️  Auto Typing ON / OFF", "auto_typing", true, root);
         toggle("📋  Paste ON / OFF", "paste_enabled", false, root);
@@ -60,12 +61,12 @@ public class MainActivity extends Activity {
         TextView delayLabel = title("TAG REPLY DELAY", 17); root.addView(delayLabel);
         delaySpinner = new Spinner(this); String[] delays = {"3 seconds", "4 seconds", "5 seconds"}; delaySpinner.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, delays)); delaySpinner.setSelection(Math.max(0, Math.min(2, AppSettings.getInt(this, "tag_delay", 3) - 3))); delaySpinner.setOnItemSelectedListener(new android.widget.AdapterView.OnItemSelectedListener() { public void onNothingSelected(android.widget.AdapterView<?> p) {} public void onItemSelected(android.widget.AdapterView<?> p, View v, int pos, long id) { AppSettings.putInt(MainActivity.this, "tag_delay", pos + 3); }}); root.addView(delaySpinner);
         fileStatus = new TextView(this); fileStatus.setTextColor(Color.DKGRAY); fileStatus.setTextSize(14); fileStatus.setPadding(0, 16, 0, 16); root.addView(fileStatus);
-        action("▶  RUN BUILT-IN TAG WORKFLOW", v -> { showNames(); fileStatus.setText("Select persons in the keyboard and press TAG ALL to send after the selected delay"); }, root);
+        action("▶  RUN BUILT-IN RA-KEYBOARD WORKFLOW", v -> { showNames(); fileStatus.setText("Select persons in the keyboard and press TAG ALL to send after the selected delay"); }, root);
         scroll.addView(root); setContentView(scroll);
     }
     private EditText field(String label, String value, LinearLayout root) { TextView l = title(label, 15); root.addView(l); EditText e = new EditText(this); e.setText(value); e.setTextColor(Color.DKGRAY); e.setSingleLine(true); root.addView(e, new LinearLayout.LayoutParams(-1, 58)); return e; }
     private void cycleSpeed(String key) { String current = AppSettings.getString(this, key, "Medium"); String next = current.equals("Slow") ? "Medium" : current.equals("Medium") ? "Fast" : "Slow"; AppSettings.putString(this, key, next); fileStatus.setText(key + ": " + next); }
     private void pickTxt() { Intent i = new Intent(Intent.ACTION_OPEN_DOCUMENT); i.setType("text/plain"); i.addCategory(Intent.CATEGORY_OPENABLE); startActivityForResult(i, PICK_TXT); }
     @Override protected void onActivityResult(int request, int result, Intent data) { super.onActivityResult(request, result, data); if (request != PICK_TXT || result != RESULT_OK || data == null) return; try { InputStream in = getContentResolver().openInputStream(data.getData()); BufferedReader r = new BufferedReader(new InputStreamReader(in)); names.clear(); String line; while ((line = r.readLine()) != null) if (!line.trim().isEmpty()) names.add(line.trim()); r.close(); AppSettings.putNames(this, names); fileStatus.setText(names.size() + " person names imported"); } catch (Exception e) { fileStatus.setText("Could not read TXT file"); } }
-    private void showNames() { names = AppSettings.getNames(this); fileStatus.setText(names.isEmpty() ? "No TXT names imported" : names.size() + " names: " + String.join(", ", names)); }
+    private void showNames() { names = AppSettings.getNames(this); fileStatus.setText(names.isEmpty() ? "No TXT names imported" : names.size() + " names: " + TextUtils.join(", ", names)); }
 }
