@@ -1,3 +1,5 @@
+// Modified from RKRAJAKeyboard_zip/app/src/main/java/RKKeyboardView.
+// RKRAJA's row/button construction remains the base for the enhanced layout.
 package com.rishi.keyboard;
 
 import android.content.Context;
@@ -36,10 +38,10 @@ public class RKKeyboardView extends LinearLayout {
         addEmojiBar(context);
 
         if (AppSettings.getBoolean(context, "number_row", false)) {
-            addKeyRow(new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"}, 10);
+            addRow(new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9", "0"}, 10);
         }
-        addKeyRow(new String[]{"Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"}, 10);
-        addKeyRow(new String[]{"A", "S", "D", "F", "G", "H", "J", "K", "L"}, 9);
+        addRow(new String[]{"Q", "W", "E", "R", "T", "Y", "U", "I", "O", "P"}, 10);
+        addRow(new String[]{"A", "S", "D", "F", "G", "H", "J", "K", "L"}, 9);
         addBottomLetterRow();
         addBottomActionRow(context);
     }
@@ -102,7 +104,8 @@ public class RKKeyboardView extends LinearLayout {
         addView(row, new LinearLayout.LayoutParams(-1, dp(48)));
     }
 
-    private void addKeyRow(String[] keys, int count) {
+    // RKRAJA's original addRow() behavior, extended with the current key sizing.
+    private void addRow(String[] keys, int count) {
         LinearLayout row = createRow(getContext());
         for (String key : keys) {
             final String value = key;

@@ -1,3 +1,5 @@
+// Modified from RKRAJAKeyboard_zip/app/src/main/java/RKKeyboardService.
+// RKRAJA's InputMethodService/typeText core is preserved and extended below.
 package com.rishi.keyboard;
 
 import android.content.ClipData;

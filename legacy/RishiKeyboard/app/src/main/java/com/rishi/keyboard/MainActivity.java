@@ -1,3 +1,5 @@
+// Modified from RKRAJAKeyboard_zip/app/src/main/java/com/rkraja/keyboard/MainActivity.java.
+// The original activity entry point is retained and expanded with Ra-keyboard settings.
 package com.rishi.keyboard;
 
 import android.app.Activity;
