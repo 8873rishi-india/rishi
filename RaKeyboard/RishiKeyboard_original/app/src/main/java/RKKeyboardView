@@ -1,0 +1,67 @@
+package com.example.rkkeyboard;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
+
+public class RKKeyboardView extends LinearLayout {
+
+    public RKKeyboardView(Context context) {
+        super(context);
+
+        setOrientation(VERTICAL);
+        setGravity(Gravity.CENTER);
+        setBackgroundColor(Color.BLACK);
+
+        addRow(context, new String[]{
+                "Q","W","E","R","T","Y","U","I","O","P"
+        });
+
+        addRow(context, new String[]{
+                "A","S","D","F","G","H","J","K","L"
+        });
+
+        addRow(context, new String[]{
+                "Z","X","C","V","B","N","M"
+        });
+
+        Button space = new Button(context);
+        space.setText("SPACE");
+
+        space.setOnClickListener(v -> {
+            RKKeyboardService service =
+                    (RKKeyboardService) getContext();
+
+            service.typeText(" ");
+        });
+
+        addView(space);
+    }
+
+    private void addRow(Context context, String[] keys) {
+
+        LinearLayout row = new LinearLayout(context);
+        row.setGravity(Gravity.CENTER);
+
+        for (String key : keys) {
+
+            Button button = new Button(context);
+            button.setText(key);
+
+            button.setOnClickListener(v -> {
+
+                RKKeyboardService service =
+                        (RKKeyboardService) getContext();
+
+                service.typeText(key);
+            });
+
+            row.addView(button);
+        }
+
+        addView(row);
+    }
+}
