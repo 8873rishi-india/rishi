@@ -1,4 +1,4 @@
-package com.rkraja.keyboard;
+package com.rishi.keyboard;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -8,7 +8,7 @@ import java.util.Arrays;
 import java.util.List;
 
 public final class AppSettings {
-    private static final String PREFS = "rkraja_settings";
+    private static final String PREFS = "rishi_settings";
     private AppSettings() {}
     private static SharedPreferences prefs(Context c) { return c.getSharedPreferences(PREFS, Context.MODE_PRIVATE); }
     public static boolean getBoolean(Context c, String key, boolean fallback) { return prefs(c).getBoolean(key, fallback); }

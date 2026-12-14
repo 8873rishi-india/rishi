@@ -64,9 +64,9 @@ jobs:
           "$SDKMANAGER" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Build debug APK
-        working-directory: legacy/RKRAJAKeyboard
+        working-directory: legacy/RishiKeyboard
         run: ./gradlew assembleDebug --no-daemon
 
       - name: Run Android unit tests
-        working-directory: legacy/RKRAJAKeyboard
+        working-directory: legacy/RishiKeyboard
         run: ./gradlew test --no-daemon

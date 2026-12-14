@@ -1,4 +1,4 @@
-package com.rkraja.keyboard;
+package com.rishi.keyboard;
 
 import android.content.Context;
 import android.content.Intent;

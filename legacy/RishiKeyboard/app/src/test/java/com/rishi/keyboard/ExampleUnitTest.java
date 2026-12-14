@@ -1,4 +1,4 @@
-package com.rkraja.keyboard;
+package com.rishi.keyboard;
 
 import org.junit.Test;
 

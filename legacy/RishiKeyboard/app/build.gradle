@@ -1,11 +1,11 @@
 apply plugin: 'com.android.application'
 
 android {
-    namespace 'com.rkraja.keyboard'
+    namespace 'com.rishi.keyboard'
     compileSdk 34
 
     defaultConfig {
-        applicationId 'com.rkraja.keyboard'
+        applicationId 'com.rishi.keyboard'
         minSdk 23
         targetSdk 34
         versionCode 2
