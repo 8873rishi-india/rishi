@@ -32,7 +32,7 @@ public class RKKeyboardService extends InputMethodService {
         boolean showHeader = AppSettings.getBoolean(this, "show_header", true);
         String speed = AppSettings.getString(this, "auto_speed", "Medium");
         long speedInterval = speed.equals("Fast") ? 350L : speed.equals("Slow") ? 1200L : 700L;
-        long interval = Math.max(speedInterval, Math.max(1000L, AppSettings.getInt(this, "txt_reply_delay", 3) * 1000L));
+        long interval = Math.max(speedInterval, Math.max(10000L, AppSettings.getInt(this, "txt_reply_delay", 10) * 1000L));
         Handler handler = new Handler(Looper.getMainLooper());
         for (int i = 0; i < names.size(); i++) {
             final String name = names.get(i);
