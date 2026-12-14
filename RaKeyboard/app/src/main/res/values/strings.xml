@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ra Keyboard</string>
+    <string name="enable_keyboard">1. Keyboard enable karein</string>
+    <string name="choose_keyboard">2. Ra Keyboard select karein</string>
+    <string name="test_hint">Yahan type karke test karein</string>
+    <string name="shortcuts_title">@ Shortcuts</string>
+    <string name="shortcuts_help">Keyboard mein @naam likhkar space dabayein, poora text aa jayega. Sirf @ dabane par text tools (Copy, Paste, UPPER, lower...) dikhte hain.</string>
+    <string name="shortcut_import">txt file se text chunein</string>
+    <string name="shortcut_name_hint">Naam set karein (jaise: mail, addr)</string>
+    <string name="shortcut_value_hint">Poora text jo aana chahiye</string>
+    <string name="shortcut_add">Shortcut add karein</string>
+    <string name="shortcut_save">Badlav save karein</string>
+    <string name="shortcut_cancel">Cancel</string>
+    <string name="shortcut_edit">Edit</string>
+</resources>
