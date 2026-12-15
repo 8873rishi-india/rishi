@@ -1,31 +1,8 @@
-# Ra-keyboard
+# Ra Keyboard Full Source
 
-A polished product website for Ra-keyboard with an interactive QWERTY browser demo, responsive landing page, feature highlights, and installation CTA.
+This repository was repopulated from `RaKeyboard_FULL.zip`.
 
-## Project layout
+- `RaKeyboard/` is the Kotlin Ra Keyboard project with shortcuts, TXT import, settings, and the modern keyboard service.
+- `RishiKeyboard/` is the Java RishiKeyboard project preserved from the same archive.
 
-- `client/` — React/Vite website source
-- `legacy/RishiKeyboard/` — complete extracted Android project supplied for this build
-- `server/` — starter server scaffold from the Manus web project
-
-The native Android app now includes a settings screen, TXT import/check/remove, person-name sets, configurable `@` prefix, multiple-person `TAG ALL`, name/header controls, number-row and typing/paste toggles, 3–5 second tag delay, and a registered Android input method service.
-
-## Run locally
-
-```bash
-pnpm install
-pnpm dev:static
-```
-
-Then open `http://localhost:3000`.
-
-To build the Android debug APK:
-
-```bash
-cd legacy/RishiKeyboard
-./gradlew assembleDebug
-```
-
-## Repository
-
-This project is published to [github.com/8873rishi-india/rishi](https://github.com/8873rishi-india/rishi).
+The root GitHub Actions workflow builds both Android projects. The Kotlin project is the primary Ra Keyboard app (`com.ra.keyboard`); the Java project is preserved as a separate source project (`com.rishi.keyboard`).

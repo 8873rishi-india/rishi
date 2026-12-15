@@ -3,6 +3,7 @@ package com.ra.keyboard
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
@@ -61,7 +62,10 @@ class RaKeyboardService : InputMethodService() {
         root.removeAllViews()
         root.setBackgroundColor(if (dark) Color.parseColor("#1E1E24") else Color.parseColor("#E8E8EE"))
 
+        root.addView(headerRow())
         root.addView(nameHeader())
+        root.addView(featureBar())
+        root.addView(emojiBar())
 
         stripScroll = HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
@@ -76,6 +80,9 @@ class RaKeyboardService : InputMethodService() {
 
         val rows = if (mode == Mode.LETTERS) letterRows else symbolRows
 
+        if (mode == Mode.LETTERS && AppSettings.getBoolean(this, "number_row", true)) {
+            root.addView(keyRow("1234567890".map { charKey(it) }))
+        }
         root.addView(keyRow(rows[0].map { charKey(it) }))
         root.addView(keyRow(rows[1].map { charKey(it) }, sidePadding = if (mode == Mode.LETTERS) 0.5f else 0f))
 
@@ -92,20 +99,65 @@ class RaKeyboardService : InputMethodService() {
                 mode = if (mode == Mode.LETTERS) Mode.SYMBOLS else Mode.LETTERS
                 render()
             },
-            actionKey(if (dark) "☀" else "☾", 1f) { dark = !dark; render() },
-            charKeyText(",", 0.8f),
-            actionKey("@", 1f, highlight = true) { commit("@") },
-            actionKey("Ra", 3f) { onSpace() },
-            charKeyText(".", 0.8f),
-            actionKey("↵", 1.3f) { onEnter() }
+            actionKey(if (dark) "☀" else "☾", 0.9f) { dark = !dark; render() },
+            actionKey("😊", 0.9f) { commit("😊") },
+            actionKey("✂", 0.9f) { pasteClipboard() },
+            charKeyText(",", 0.7f),
+            actionKey("@", 0.9f, highlight = true) { commit("@") },
+            actionKey("Ra", 2.2f) { onSpace() },
+            charKeyText(".", 0.7f),
+            actionKey("↵", 1.2f) { onEnter() }
         )
         root.addView(keyRow(bottom))
 
         refreshStrip()
     }
 
-    /** Top header: the first two saved @names (NAME 1 / NAME 2). Tap one to type its text. */
+    private val green: Int get() = if (dark) Color.rgb(0, 255, 90) else Color.rgb(0, 160, 60)
+    private val cyan: Int = Color.rgb(0, 224, 232)
+    private val emojis = listOf("😂", "🙄", "🤣", "💀", "😊", "👥", "❤️", "👍", "👋")
+
+    /** Top row: paste ▣, the header/set name in green, and ⚙ which opens the settings screen. */
+    private fun headerRow(): View {
+        fun icon(label: String, onClick: () -> Unit) = TextView(this).apply {
+            text = label
+            textSize = 26f
+            gravity = Gravity.CENTER
+            setTextColor(if (dark) Color.WHITE else Color.parseColor("#1E1E24"))
+            layoutParams = LinearLayout.LayoutParams(0, dp(48), 1f)
+            setOnClickListener { onClick() }
+        }
+
+        var header = AppSettings.getString(this, "header_name", "")
+        if (header.isBlank()) header = AppSettings.getString(this, "set_name", "RISHIKESH")
+        if (header.isBlank()) header = "RISHIKESH"
+
+        val title = TextView(this).apply {
+            text = header.uppercase()
+            textSize = 25f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setTextColor(green)
+            layoutParams = LinearLayout.LayoutParams(0, dp(52), 1f)
+        }
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(56))
+            addView(icon("▣") { pasteClipboard() })
+            addView(title)
+            addView(icon("⚙") { openSettings() })
+        }
+    }
+
+    /**
+     * NAME 1 / NAME 2 lines. They show the first two names of the imported TXT file;
+     * without a TXT file they fall back to the first two saved @shortcuts.
+     * Tap a line to type that name (or the shortcut's text).
+     */
     private fun nameHeader(): View {
+        val people = AppSettings.getNames(this)
+        val prefix = AppSettings.getString(this, "prefix_code", "@")
         val saved = ShortcutStore.load(this).entries.toList()
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -113,19 +165,144 @@ class RaKeyboardService : InputMethodService() {
             setPadding(0, dp(2), 0, dp(4))
         }
         for (i in 0..1) {
+            val person = people.getOrNull(i)
             val entry = saved.getOrNull(i)
             val shownName = if (entry != null) "@" + ShortcutStore.displayName(this, entry.key) else ""
             box.addView(TextView(this).apply {
-                text = if (entry != null) "NAME ${i + 1}: $shownName" else "HERE NAME ${i + 1}:"
+                text = when {
+                    person != null -> "HERE NAME ${i + 1}: $person"
+                    entry != null -> "NAME ${i + 1}: $shownName"
+                    else -> "HERE NAME ${i + 1}:"
+                }
                 textSize = 15f
                 typeface = Typeface.DEFAULT_BOLD
                 gravity = Gravity.CENTER
                 setTextColor(if (dark) Color.WHITE else Color.parseColor("#1E1E24"))
                 setPadding(dp(8), dp(4), dp(8), dp(4))
-                if (entry != null) setOnClickListener { commit(shownName + "\n" + entry.value) }
+                when {
+                    person != null -> setOnClickListener { commit(prefix + person) }
+                    entry != null -> setOnClickListener { commit(shownName + "\n" + entry.value) }
+                }
             })
         }
         return box
+    }
+
+    /** Cyan feature buttons: FONT OFF, NORMAL, PASTE, AUTO TXT, TAG ALL (scrolls sideways if needed). */
+    private fun featureBar(): View {
+        val scroll = HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(58))
+        }
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+        val buttons = listOf<Pair<String, () -> Unit>>(
+            "FONT OFF" to {},
+            "NORMAL" to {},
+            "PASTE" to { pasteClipboard() },
+            "AUTO TXT" to { autoTypeTxt() },
+            "TAG ALL" to { tagAll() }
+        )
+        buttons.forEach { (label, action) -> row.addView(featureButton(label, action)) }
+        scroll.addView(row)
+        return scroll
+    }
+
+    private fun featureButton(label: String, onClick: () -> Unit): View {
+        fun shape(color: Int) = GradientDrawable().apply {
+            cornerRadius = dp(13).toFloat()
+            setColor(color)
+        }
+        val states = StateListDrawable().apply {
+            addState(intArrayOf(android.R.attr.state_pressed), shape(Color.rgb(0, 170, 176)))
+            addState(intArrayOf(), shape(cyan))
+        }
+        return TextView(this).apply {
+            text = label
+            textSize = 13f
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            setTextColor(Color.BLACK)
+            background = states
+            layoutParams = LinearLayout.LayoutParams(dp(96), dp(44)).apply {
+                setMargins(dp(3), dp(7), dp(3), dp(7))
+            }
+            setOnClickListener { onClick() }
+        }
+    }
+
+    private fun emojiBar(): View = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER
+        layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(48))
+        emojis.forEach { e ->
+            addView(TextView(this@RaKeyboardService).apply {
+                text = e
+                textSize = 24f
+                gravity = Gravity.CENTER
+                layoutParams = LinearLayout.LayoutParams(0, dp(40), 1f)
+                setOnClickListener { commit(e) }
+            })
+        }
+    }
+
+    private fun openSettings() {
+        startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    }
+
+    // ------------------------------------------- TXT names: paste / auto type / tag all
+
+    /** Types the clipboard text. Works only when "Paste" is switched ON in the settings. */
+    private fun pasteClipboard() {
+        if (!AppSettings.getBoolean(this, "paste_enabled", false)) return
+        pasteText()
+    }
+
+    /**
+     * AUTO TXT: types the imported names one by one (header + prefix + name per line),
+     * waiting max(speed, TXT reply delay) between two names.
+     */
+    private fun autoTypeTxt() {
+        if (!AppSettings.getBoolean(this, "auto_typing", true)) return
+        val names = AppSettings.getNames(this)
+        if (names.isEmpty()) {
+            commit(AppSettings.getString(this, "set_name", "person"))
+            return
+        }
+        val prefix = AppSettings.getString(this, "prefix_code", "@")
+        val header = AppSettings.getString(this, "header_name", "")
+        val nameBefore = AppSettings.getBoolean(this, "name_before_txt", true)
+        val headerBefore = AppSettings.getBoolean(this, "header_before_line", true)
+        val showHeader = AppSettings.getBoolean(this, "show_header", true)
+        val speedInterval = when (AppSettings.getString(this, "auto_speed", "Medium")) {
+            "Fast" -> 350L
+            "Slow" -> 1200L
+            else -> 700L
+        }
+        val interval = maxOf(speedInterval, maxOf(1000L, AppSettings.getInt(this, "txt_reply_delay", 3) * 1000L))
+        names.forEachIndexed { i, name ->
+            val first = i == 0
+            handler.postDelayed({
+                if (first && showHeader && header.isNotEmpty()) commit(header + "\n")
+                if (headerBefore && header.isNotEmpty() && !first) commit(header + "\n")
+                commit((if (nameBefore) prefix else "") + name + "\n")
+            }, interval * i)
+        }
+    }
+
+    /** TAG ALL: after the "@ tag reply delay", types every imported name as a tag in one go. */
+    private fun tagAll() {
+        val names = AppSettings.getNames(this)
+        if (names.isEmpty()) {
+            commit("@" + AppSettings.getString(this, "set_name", "person") + " ")
+            return
+        }
+        val prefix = AppSettings.getString(this, "prefix_code", "@")
+        val output = names.joinToString("") { "$prefix$it " }
+        val delay = AppSettings.getInt(this, "tag_delay", 3)
+        handler.postDelayed({ commit(output) }, delay * 1000L)
     }
 
     // ------------------------------------------------- @ suggestion strip
